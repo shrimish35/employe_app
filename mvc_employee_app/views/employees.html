@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #242a29; background: #f3f5f2; font-family: Georgia, serif; }
+    header { background: #183e38; color: white; padding: 22px 6%; }
+    header strong { font-size: 19px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 42px 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 28px; color: #687571; }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid #dce3df; }
+    table { border-collapse: collapse; width: 100%; min-width: 500px; text-align: left; }
+    th, td { padding: 16px 20px; border-bottom: 1px solid #e8edea; }
+    th { color: #576b64; background: #edf2ef; font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: #697a73; }
+  </style>
+</head>
+<body>
+  <header><strong>Employee Management</strong></header>
+  <main>
+    <h1>Employees</h1>
+    <p>{{ employees|length }} employees</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th></tr></thead>
+        <tbody>
+          {% for employee in employees %}
+          <tr><td>{{ employee.id }}</td><td>{{ employee.name }}</td><td>{{ employee.department }}</td><td>{{ employee.salary }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
